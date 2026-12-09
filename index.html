@@ -10,7 +10,6 @@
 <meta property="og:url" content="https://kaurmukhveer.github.io/mukhveer-kaur-portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://kaurmukhveer.github.io/mukhveer-kaur-portfolio/preview_portfolio.png">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -226,7 +225,7 @@ footer a { font-weight: 500; }
   <header class="hero" id="top">
     <div class="eyebrow">Ottawa, ON &nbsp;·&nbsp; <b>● Open to work</b></div>
     <h1>Mukhveer Kaur</h1>
-    <p class="lede">Computer Science graduate from the University of Ottawa. I build backend and Python software and test it carefully, a habit I brought from years of functional testing and root-cause analysis on real hardware.</p>
+    <p class="lede">Computer Science graduate from the University of Ottawa with 3+ years of enterprise IT support and 2 years of aerospace hardware and software testing. I troubleshoot methodically, test carefully and document clearly, and I bring the same habits to backend and Python development.</p>
     <div class="links">
       <a class="btn primary" href="#contact">Get in touch</a>
       <a class="btn" href="https://www.linkedin.com/in/mukhveerkaur" target="_blank" rel="noopener" data-ext>LinkedIn</a>
@@ -243,6 +242,7 @@ footer a { font-weight: 500; }
   <section class="about" id="about" aria-labelledby="about-h">
     <div class="sec-head"><h2 id="about-h">About</h2></div>
     <p>I completed an Honours BSc in Computer Science in October 2026 and was named to the Dean's Honour List in Winter 2026. During my degree I worked as an IT Support Technician in uOttawa's Faculty of Science. Before that, I tested aerospace electronics in Brampton and repaired phones in Vancouver.</p>
+    <p>I'm currently volunteering as a Web Application Developer with the Trek for Teens Foundation, contributing to technical planning for a free, public web map to help youth find shelters across Canada.</p>
     <p>I like work where I can build something and then prove it works.</p>
   </section>
 
@@ -257,29 +257,11 @@ footer a { font-weight: 500; }
         <button type="button" id="f-frontend" data-filter="frontend" aria-pressed="false">Frontend</button>
       </div>
     </div>
-    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 9 projects</p>
+    <p class="filter-status" id="filter-status" aria-live="polite">Showing all 8 projects</p>
 
     <div class="projects">
-      <article class="proj" data-tags="ai testing backend">
-        <div class="proj-top"><h3>Test-Failure Triage Assistant</h3><span class="role">Personal project · 2026</span></div>
-        <p>A Python command-line tool that reads a failing test's log, finds the most relevant known-issue notes with embeddings and cosine similarity, and asks an LLM for a diagnosis that cites only those notes. If nothing matches, it says so instead of guessing.</p>
-        <div class="result">20 pytest tests · CI green · retrieval hit@1 12/12 · triage accuracy 13/13 on synthetic logs</div>
-        <div class="chips"><span class="chip">Python</span><span class="chip">Gemini API</span><span class="chip">numpy</span><span class="chip">pytest</span><span class="chip">GitHub Actions</span></div>
-        <details>
-          <summary>How it works and how I tested it</summary>
-          <ul>
-            <li>Splits a known-issue file into one chunk per issue, embeds each chunk, and normalizes the vectors so a dot product equals cosine similarity.</li>
-            <li>Returns structured JSON with temperature 0, and drops any citation the model invents that wasn't among the retrieved notes.</li>
-            <li>Treats log text as untrusted data, so instructions hidden in a log can't steer the model.</li>
-            <li>Uses a fake embedder and fake LLM in tests, so all 20 tests run offline in CI.</li>
-          </ul>
-          <p class="note">Built with AI assistance. I set up the environment, ran and debugged every step, ran the evaluation and published it.</p>
-        </details>
-        <div class="proj-foot"><div class="proj-links"><a href="https://github.com/kaurmukhveer/test-failure-triage-rag" target="_blank" rel="noopener" data-ext>View code on GitHub</a></div></div>
-      </article>
-
       <article class="proj" data-tags="backend testing">
-        <div class="proj-top"><h3>RabbitMQ Order-Events System</h3><span class="role">Personal project · 2026</span></div>
+        <div class="proj-top"><h3>Order Event Processing Service</h3><span class="role">Personal project · 2026</span></div>
         <p>A producer/consumer system with at-least-once delivery. Database writes are idempotent, so a redelivered message never creates a duplicate order. An Express API with JWT login serves the processed orders.</p>
         <div class="result">29 automated tests (Jest + pytest) · CI on Ubuntu and macOS · integration test against live RabbitMQ</div>
         <div class="chips"><span class="chip">Node.js</span><span class="chip">RabbitMQ</span><span class="chip">Express</span><span class="chip">SQLite</span><span class="chip">Docker Compose</span></div>
@@ -312,7 +294,7 @@ footer a { font-weight: 500; }
       </article>
 
       <article class="proj" data-tags="frontend testing">
-        <div class="proj-top"><h3>YouBelong Community Platform</h3><span class="role">Capstone · 7-member team · 2026</span></div>
+        <div class="proj-top"><h3>YouBelong Community Admin Prototype</h3><span class="role">Capstone · 7-member team · 2026</span></div>
         <p>A prototype connecting community members and partner organizations around homelessness awareness. I built the admin dashboard and the user, event and feedback management pages.</p>
         <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">React Router</span></div>
         <details>
@@ -366,7 +348,7 @@ footer a { font-weight: 500; }
           <ul>
             <li>Led workstation replacement across 8+ labs, deploying 100+ machines with SCCM and PXE imaging for a 5,000+ user environment.</li>
             <li>Supported 2,000+ faculty, staff and researchers; placed computers in the correct Active Directory containers and logged every configuration.</li>
-            <li>Diagnosed network and system issues and documented every fix in TOPdesk.</li>
+            <li>Resolved TOPdesk tickets, diagnosed network issues (IP conflicts, DHCP errors) with ipconfig, ping and nslookup, and escalated with detailed notes.</li>
           </ul>
         </div>
       </div>
@@ -376,8 +358,9 @@ footer a { font-weight: 500; }
           <h3>Electronic Technician</h3>
           <div class="where">Star Navigation Systems Group Ltd., Brampton</div>
           <ul>
-            <li>Functionally tested and verified aerospace electronic systems and PCBs against acceptance criteria.</li>
-            <li>Found hardware faults through root-cause analysis and built custom test cables and fixtures.</li>
+            <li>Executed engineering test scripts against acceptance criteria on 20+ aerospace boards and sub-systems per month, working with software and hardware engineers.</li>
+            <li>Diagnosed PCB and sub-module failures with multimeters, oscilloscopes and DC power supplies through root-cause analysis, and built 25+ custom test cables and fixtures.</li>
+            <li>Documented test results and fault findings for engineering review and traceability.</li>
           </ul>
         </div>
       </div>
@@ -388,6 +371,7 @@ footer a { font-weight: 500; }
           <div class="where">Mobile Klinik, Vancouver</div>
           <ul>
             <li>Diagnosed and repaired 5–6 devices a day against a 24-hour turnaround standard.</li>
+            <li>Explained diagnoses and repair options to customers in plain language and coordinated insurance claims.</li>
           </ul>
         </div>
       </div>
@@ -400,10 +384,10 @@ footer a { font-weight: 500; }
       <div class="skill-row"><dt>Languages</dt><dd>JavaScript, Python, Java (basic), SQL, HTML/CSS, TypeScript (basic)</dd></div>
       <div class="skill-row"><dt>Web development</dt><dd>Node.js, Express.js, REST APIs, React, React Router, Bootstrap</dd></div>
       <div class="skill-row"><dt>Testing &amp; CI</dt><dd>pytest, Jest, GitHub Actions, functional and manual testing</dd></div>
-      <div class="skill-row"><dt>Data &amp; AI</dt><dd>PostgreSQL, Supabase, SQLite, pandas, scikit-learn, Gemini API, embeddings and RAG</dd></div>
+      <div class="skill-row"><dt>Data &amp; AI</dt><dd>PostgreSQL, Supabase, SQLite, pandas, scikit-learn, RAG pipeline testing</dd></div>
       <div class="skill-row"><dt>Messaging &amp; containers</dt><dd>RabbitMQ, Docker Compose</dd></div>
       <div class="skill-row"><dt>Application security</dt><dd>JSON Web Tokens (JWT), HTTP-only cookies, bcrypt, CORS</dd></div>
-      <div class="skill-row"><dt>IT &amp; systems</dt><dd>Windows, Linux, Active Directory, Microsoft SCCM, TCP/IP, DNS, DHCP</dd></div>
+      <div class="skill-row"><dt>IT &amp; systems</dt><dd>Windows, Linux, Active Directory, Microsoft SCCM, TOPdesk, TCP/IP, DNS, DHCP</dd></div>
     </dl>
   </section>
 
@@ -424,7 +408,7 @@ footer a { font-weight: 500; }
   <section id="contact" aria-labelledby="contact-h">
     <div class="sec-head"><h2 id="contact-h">Contact</h2></div>
     <div class="contact">
-      <p>The best way to reach me is email or a LinkedIn message. I'm happy to talk about entry-level software developer, QA automation and technical systems roles in Canada.</p>
+      <p>The best way to reach me is email or a LinkedIn message. I'm happy to talk about entry-level technical support, QA and test automation, and junior software development roles in Canada and the United States.</p>
       <div class="email-row">
         <span class="email" id="email">nijjarmukhveer@gmail.com</span>
         <button class="btn" id="copy-email" type="button">Copy email</button>
